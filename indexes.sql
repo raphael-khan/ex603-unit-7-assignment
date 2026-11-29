@@ -13,3 +13,6 @@ CREATE INDEX IF NOT EXISTS idx_plays_user_id_played_at
 ON plays (user_id, played_at);
 
 ANALYZE plays;
+
+-- Report B
+-- No additional index is required for Report B's proposed fix
