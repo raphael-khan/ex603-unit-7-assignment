@@ -1,0 +1,27 @@
+Limit  (cost=519.48..519.53 rows=20 width=158) (actual time=6.334..6.339 rows=20.00 loops=1)
+  Buffers: shared hit=5 read=49
+  ->  Sort  (cost=519.48..520.53 rows=420 width=158) (actual time=6.332..6.335 rows=20.00 loops=1)
+        Sort Key: (count(*)) DESC, s.song_id
+        Sort Method: quicksort  Memory: 26kB
+        Buffers: shared hit=5 read=49
+        ->  HashAggregate  (cost=504.11..508.31 rows=420 width=158) (actual time=6.306..6.313 rows=27.00 loops=1)
+              Group Key: s.song_id
+              Batches: 1  Memory Usage: 48kB
+              Buffers: shared hit=5 read=49
+              ->  Hash Join  (cost=19.88..455.65 rows=9692 width=150) (actual time=0.348..4.451 rows=10040.00 loops=1)
+                    Hash Cond: (p.track_id = s.song_id)
+                    Buffers: shared hit=5 read=49
+                    ->  Index Only Scan using idx_plays_user_id_played_at_covering on plays p  (cost=0.43..410.50 rows=9692 width=4) (actual time=0.294..2.229 rows=10040.00 loops=1)
+                          Index Cond: ((user_id = 1) AND (played_at >= '2025-01-01 00:00:00'::timestamp without time zone) AND (played_at < '2026-01-01 00:00:00'::timestamp without time zone))
+                          Heap Fetches: 0
+                          Index Searches: 1
+                          Buffers: shared hit=4 read=49
+                    ->  Hash  (cost=14.20..14.20 rows=420 width=150) (actual time=0.040..0.041 rows=27.00 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on songs s  (cost=0.00..14.20 rows=420 width=150) (actual time=0.020..0.024 rows=27.00 loops=1)
+                                Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=1 read=3
+Planning Time: 1.641 ms
+Execution Time: 6.415 ms
